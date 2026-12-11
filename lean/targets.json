@@ -24,6 +24,30 @@
           "value": "本题考察阿贝尔群中有限子集匹配的群论刻画能否推广到该群上的有限无自环拟阵的基。反例表明，要求匹配所得元素构成目标拟阵的基会改变结论。"
         }
       },
+      "review": {
+        "boundary_cases": "Strictly positive common rank excludes rank zero pairs. Zero may occur in the source ground set for an eligible pair.",
+        "correspondence": {
+          "conclusion": "The question asks whether the property for all eligible pairs is equivalent to additive torsion freeness or additive isomorphism to the integers modulo some prime.",
+          "correspondence": "Injective enumerations with base ranges on a common finite index type encode ordered bases. The finite positive rank fixes their length.",
+          "definitions": "Definition 1.3 and the conventions on pages 2 and 3 specify finite loopless matroids, ordered bases, and coordinatewise exclusion from the source ground set.",
+          "hypotheses": "The group is abelian. Each eligible pair consists of matroids of equal positive rank with zero excluded from the target ground set.",
+          "reviewer": "site-review-3nvQUcAhCOucLt5n56U-qIsmWE7HkP_z5Gys-d0n_eA",
+          "scope": "The target is the separately numbered Question 1.6, covering all pairs allowed by Definition 1.3. The manuscript credits the authors for answering it in the same version of the paper, where they prove necessity and refute sufficiency.",
+          "source_statement": "Question 1.6 on page 3 asks for an equivalence between the matroid matching property and torsion freeness or prime order cyclicity."
+        },
+        "dependencies": "The target imports Mathlib for additive groups, matroids, ranks, ordered enumerations and residue groups. The cited paper supplies the mathematical definitions.",
+        "domains": "The ambient type carries an additive commutative group structure. Both matroids live over that group and their finite ground sets can be distinct or equal.",
+        "evidence": {
+          "audit_sha256": "7f421e3c349895440fd5839694f342e2bba7bf6601f9fd35980c01c56754f528",
+          "owner_pull_request": 1,
+          "proposal_sha256": "435e445981ea76f2775156a54c05d49fb761223ed0024ce249d5b10faef2f48d"
+        },
+        "nonvacuity": "The rank two integer matroid in Example 4.1 gives an eligible pair in a torsion free group for which the matching fails.",
+        "preparer": "site-publication-99dcb21973adf59dc5ad757290ad5c7f0aa2eeae",
+        "reviewer": "site-review-3nvQUcAhCOucLt5n56U-qIsmWE7HkP_z5Gys-d0n_eA",
+        "source_sha256": "be85f9a687f82dc4cf0c9c144ae976b8a1b8872ba405f32c19c77dbb1d012297",
+        "target_digest": "79947bebc7371baa593803f0d37395937b4544e129ec904e0e234eed9aad03ac"
+      },
       "source": {
         "authors": [
           "Mohsen Aliabadi",
@@ -35,7 +59,7 @@
         "revision": "99dcb21973adf59dc5ad757290ad5c7f0aa2eeae",
         "sha256": "be85f9a687f82dc4cf0c9c144ae976b8a1b8872ba405f32c19c77dbb1d012297"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "79947bebc7371baa593803f0d37395937b4544e129ec904e0e234eed9aad03ac"
     }
   }
