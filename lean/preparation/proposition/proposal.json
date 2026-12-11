@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an abelian group $G$, is having the matroid matching property equivalent to being torsion-free or cyclic of prime order?",
+      "id": "abelian-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (G : Type) [AddCommGroup G],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matroid over $G$ is a finite loopless matroid whose ground set is a subset of $G$. Write $E(M)$ for the ground set and $r(M)$ for the rank of a matroid $M$.",
+      "id": "finite-loopless-matroids",
+      "lean_fragment": "∀ M N : Matroid G, M.Finite → N.Finite → M.Loopless → N.Loopless",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every pair $M,N$ of matroids over $G$ with $r(M)=r(N)=n>0$ and $0\\notin E(N)$",
+      "id": "rank-and-target-zero",
+      "lean_fragment": "0 < M.eRank → M.eRank = N.eRank → (0 : G) ∉ N.E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each ordered basis $(a_1,\\ldots,a_n)$ of $M$ has an ordered basis $(b_1,\\ldots,b_n)$ of $N$",
+      "id": "ordered-bases",
+      "lean_fragment": "∀ (n : ℕ) (a : Fin n → G), Function.Injective a → M.IsBase (Set.range a) →\n        ∃ b : Fin n → G, Function.Injective b ∧ N.IsBase (Set.range b) ∧\n          ∀ i, a i + b i ∉ M.E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na_i+b_i\\notin E(M)\\qquad (1\\le i\\le n).\n$$",
+      "id": "sum-outside-source-ground",
+      "lean_fragment": "∃ b : Fin n → G, Function.Injective b ∧ N.IsBase (Set.range b) ∧\n          ∀ i, a i + b i ∉ M.E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an abelian group $G$, is having the matroid matching property equivalent to being torsion-free or cyclic of prime order?",
+      "id": "full-group-characterization",
+      "lean_fragment": "↔\n    (IsAddTorsionFree G ∨ ∃ p : ℕ, Nat.Prime p ∧ Nonempty (G ≃+ ZMod p))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-99dcb21973adf59dc5ad757290ad5c7f0aa2eeae",
+  "reading": {
+    "en": {
+      "contribution": "The target preserves both implications in the question. The matching property applies to pairs of finite loopless matroids of equal positive rank whose target ground set excludes zero. Every ordered source basis must admit an ordered target basis with each paired sum outside the entire source ground set.",
+      "credit": "Mohsen Aliabadi and Shira Zerbib posed Question 1.6 on page 3 of the third arXiv version. Part two of Proposition 1.7 proves necessity. Examples 4.1 and 4.2 in the same version refute sufficiency.",
+      "motivation": "Losonczy characterized abelian groups with the matching property for finite subsets. Aliabadi and Zerbib ask whether that characterization extends to matching bases of matroids over those groups.",
+      "statement": "For an abelian group $G$, is having the matroid matching property equivalent to being torsion-free or cyclic of prime order?",
+      "title": "The matroid matching property of abelian groups (Aliabadi–Zerbib, Question 1.6)"
+    },
+    "zh": {
+      "contribution": "冻结命题保留原问题的两个蕴含方向。匹配性质适用于同正秩的有限无自环拟阵对，并要求目标拟阵的底集不含零。每个有序源基都须有一个有序目标基，各对对应元素之和都须落在整个源拟阵的底集之外。",
+      "credit": "Mohsen Aliabadi 和 Shira Zerbib 在 arXiv 第三版第 3 页提出问题 1.6。命题 1.7 的第二项证明必要性，同版例 4.1 和例 4.2 否证充分性。",
+      "motivation": "Losonczy 刻画了具有有限子集匹配性质的阿贝尔群。Aliabadi 和 Zerbib 进一步询问，这一群论刻画能否推广到群上拟阵的基之间的匹配。",
+      "statement": "对阿贝尔群 $G$，具有拟阵匹配性质是否等价于 $G$ 无挠或为素数阶循环群？",
+      "title": "阿贝尔群的拟阵匹配性质（Aliabadi–Zerbib 问题 1.6）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-011627-97B7-AliabadiZerbibMatroidMatchingProperty",
+  "review_scope": {
+    "boundary_cases": "Strictly positive common rank excludes rank zero pairs. Zero may occur in the source ground set for an eligible pair.",
+    "correspondence": {
+      "conclusion": "The question asks whether the property for all eligible pairs is equivalent to additive torsion freeness or additive isomorphism to the integers modulo some prime.",
+      "correspondence": "Injective enumerations with base ranges on a common finite index type encode ordered bases. The finite positive rank fixes their length.",
+      "definitions": "Definition 1.3 and the conventions on pages 2 and 3 specify finite loopless matroids, ordered bases, and coordinatewise exclusion from the source ground set.",
+      "hypotheses": "The group is abelian. Each eligible pair consists of matroids of equal positive rank with zero excluded from the target ground set.",
+      "reviewer": "site-review-3nvQUcAhCOucLt5n56U-qIsmWE7HkP_z5Gys-d0n_eA",
+      "scope": "The target is the separately numbered Question 1.6, covering all pairs allowed by Definition 1.3. The manuscript credits the authors for answering it in the same version of the paper, where they prove necessity and refute sufficiency.",
+      "source_statement": "Question 1.6 on page 3 asks for an equivalence between the matroid matching property and torsion freeness or prime order cyclicity."
+    },
+    "dependencies": "The target imports Mathlib for additive groups, matroids, ranks, ordered enumerations and residue groups. The cited paper supplies the mathematical definitions.",
+    "domains": "The ambient type carries an additive commutative group structure. Both matroids live over that group and their finite ground sets can be distinct or equal.",
+    "nonvacuity": "The rank two integer matroid in Example 4.1 gives an eligible pair in a torsion free group for which the matching fails.",
+    "preparer": "site-publication-99dcb21973adf59dc5ad757290ad5c7f0aa2eeae",
+    "reviewer": "site-review-3nvQUcAhCOucLt5n56U-qIsmWE7HkP_z5Gys-d0n_eA",
+    "source_sha256": "be85f9a687f82dc4cf0c9c144ae976b8a1b8872ba405f32c19c77dbb1d012297",
+    "target_digest": "79947bebc7371baa593803f0d37395937b4544e129ec904e0e234eed9aad03ac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohsen Aliabadi",
+      "Shira Zerbib"
+    ],
+    "locator": "Section 1.2, Question 1.6, page 3 of arXiv version 3. The conventions and Definition 1.3 appear on pages 2 and 3.",
+    "path": "README.md",
+    "prior_credit": "Mohsen Aliabadi and Shira Zerbib pose Question 1.6 on page 3 of arXiv version 3. Their Proposition 1.7, part two, stated on page 3 and proved on page 14, establishes necessity. Their Examples 4.1 and 4.2 on pages 12 and 13 refute sufficiency in the same version.",
+    "revision": "99dcb21973adf59dc5ad757290ad5c7f0aa2eeae",
+    "sha256": "be85f9a687f82dc4cf0c9c144ae976b8a1b8872ba405f32c19c77dbb1d012297"
+  },
+  "source_digest": "be85f9a687f82dc4cf0c9c144ae976b8a1b8872ba405f32c19c77dbb1d012297",
+  "sources": {
+    "README.md": {
+      "sha256": "be85f9a687f82dc4cf0c9c144ae976b8a1b8872ba405f32c19c77dbb1d012297"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [AddCommGroup G],\n    (∀ M N : Matroid G, M.Finite → N.Finite → M.Loopless → N.Loopless →\n      0 < M.eRank → M.eRank = N.eRank → (0 : G) ∉ N.E →\n      ∀ (n : ℕ) (a : Fin n → G), Function.Injective a → M.IsBase (Set.range a) →\n        ∃ b : Fin n → G, Function.Injective b ∧ N.IsBase (Set.range b) ∧\n          ∀ i, a i + b i ∉ M.E) ↔\n    (IsAddTorsionFree G ∨ ∃ p : ℕ, Nat.Prime p ∧ Nonempty (G ≃+ ZMod p))\n",
+    "state": "preparing",
+    "target_digest": "79947bebc7371baa593803f0d37395937b4544e129ec904e0e234eed9aad03ac"
+  },
+  "target_id": "proposition"
+}

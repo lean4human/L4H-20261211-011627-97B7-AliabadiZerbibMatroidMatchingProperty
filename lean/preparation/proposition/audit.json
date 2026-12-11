@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The trivial group is included. It is torsion free and has no eligible positive rank pair with zero excluded from the target.",
+      "clause": "abelian-domain",
+      "conclusion": "The equivalence compares the matching property of each group with the group condition for that same group.",
+      "definitions": "An AddCommGroup instance supplies the additive group and expresses commutativity of its operation.",
+      "dependencies": "Mathlib supplies the group structure. The paper states the additive abelian convention on page 2.",
+      "hypotheses": "The outer binder admits abelian groups regardless of torsion, finiteness or nontriviality.",
+      "nonvacuity": "The integers are an allowed ambient group and support the positive rank matroids exhibited in Section 4.",
+      "quantifiers": "The universal group binder encloses the entire equivalence, so it applies to each abelian group.",
+      "scope_and_credit": "Aliabadi and Zerbib state the matroid question in Section 1.2 after citing Losonczy for finite subset matching.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal matroids and overlapping ground sets are permitted, in accordance with the source definition.",
+      "clause": "finite-loopless-matroids",
+      "conclusion": "Pairs satisfying the standing matroid conventions and the rank and zero conditions must admit ordered basis matching.",
+      "definitions": "A Matroid over the group type has a ground set of elements of that group. Its finite and loopless properties implement the source conventions.",
+      "dependencies": "Mathlib supplies the matroid, ground set, finite and loopless constructs used for these conventions.",
+      "hypotheses": "Finiteness and looplessness are hypotheses on each of the two matroids independently.",
+      "nonvacuity": "Finite free matroids and the finite transversal matroids in Section 4 satisfy the standing conventions.",
+      "quantifiers": "Both matroids are universally quantified within the matching property of the given group.",
+      "scope_and_credit": "Section 1.2 gives the finite ground set convention. Section 5 and Remark 5.1 confirm looplessness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero may be in the source ground set. A rank zero pair falls outside the positive rank condition.",
+      "clause": "rank-and-target-zero",
+      "conclusion": "The common rank and zero exclusion trigger the ordered basis matching condition on the chosen pair.",
+      "definitions": "The paper assigns to a matroid its ground set rank. For a finite matroid the extended rank has its ordinary finite value.",
+      "dependencies": "The rank and zero clauses use Mathlib extended ranks and membership in the matroid ground set.",
+      "hypotheses": "Strict positivity of the source rank and equality to the target rank give a common positive rank. Zero is excluded from the target ground set.",
+      "nonvacuity": "The rank two pair on the positive integer ground set in Example 4.1 meets these hypotheses.",
+      "quantifiers": "The rank and zero conditions apply to all ordered pairs before their source bases are considered.",
+      "scope_and_credit": "Parts one and three of Definition 1.3 on pages 2 and 3 supply the equal rank and zero conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite source rank determines the length of any source basis enumeration. Positive rank excludes the empty enumeration.",
+      "clause": "ordered-bases",
+      "conclusion": "The target enumeration is injective, has a target base as its range and satisfies the test at every index.",
+      "definitions": "An injective function from Fin n has a range of n elements. IsBase expresses a maximal independent set.",
+      "dependencies": "Mathlib base sets and injective finite enumerations encode the bases, with zero based indices corresponding to the paper’s one based indices.",
+      "hypotheses": "The source enumeration is injective and its range must be a base of the source matroid.",
+      "nonvacuity": "Every finite basis can be ordered, and the source basis in Example 4.1 gives an instance of the obligation.",
+      "quantifiers": "All injective enumerations of source bases are quantified before a target enumeration is chosen for each.",
+      "scope_and_credit": "Definition 1.3, parts one and two, gives the coordinate test and the quantifier over source bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All indices in a positive length basis are checked, including both endpoints after matching the indexing conventions.",
+      "clause": "sum-outside-source-ground",
+      "conclusion": "Every paired sum lies outside the source ground set, which contains the selected source basis.",
+      "definitions": "Each sum uses paired entries at the same index and is tested against the entire source ground set.",
+      "dependencies": "Mathlib supplies additive group addition and set membership. The finite index type carries the index bound.",
+      "hypotheses": "The paired entries come from the source and target enumerations whose ranges are bases.",
+      "nonvacuity": "In Example 4.1 the chosen source basis violates the sum condition for every ordered target basis, despite the pair satisfying all eligibility hypotheses.",
+      "quantifiers": "The sum exclusion is universal over the index type inside the existential choice of a target basis.",
+      "scope_and_credit": "Definition 1.3, part one, supplies the exclusion from the ground set. Remark 1.4 compares it with exclusion from a basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The modulus one is excluded by primality. The trivial group falls within the torsion free branch.",
+      "clause": "full-group-characterization",
+      "conclusion": "The target retains both implications. Proposition 1.7 proves the implication from matching, and Section 4 refutes the reverse.",
+      "definitions": "IsAddTorsionFree captures additive torsion freeness. An additive isomorphism with ZMod at a prime modulus captures cyclicity of prime order.",
+      "dependencies": "Mathlib supplies additive torsion freeness, primality and additive equivalence with prime residue groups.",
+      "hypotheses": "Primality constrains only the cyclic branch. Torsion freeness suffices to meet the right side.",
+      "nonvacuity": "The integer counterexample meets the right side and fails the left, refuting the full universal equivalence.",
+      "quantifiers": "The proposed equivalence is universally quantified over the ambient group. A prime modulus is existentially quantified in the cyclic branch.",
+      "scope_and_credit": "Aliabadi and Zerbib posed Question 1.6 and answered it in the same version with their proof of necessity and counterexamples to sufficiency.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "435e445981ea76f2775156a54c05d49fb761223ed0024ce249d5b10faef2f48d",
+  "repository": "lean4human/L4H-20261211-011627-97B7-AliabadiZerbibMatroidMatchingProperty",
+  "reviewer_operation": "site-review-3nvQUcAhCOucLt5n56U-qIsmWE7HkP_z5Gys-d0n_eA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the whole of Question 1.6 on page 3, including the arbitrary abelian group and both directions of the characterization. The definitions on pages 2 and 3 account for both finite loopless matroids, equal positive rank, target zero exclusion, the universal ordered source basis, the existential ordered target basis, and coordinatewise avoidance of the entire source ground set. The same authors establish necessity and supply integer counterexamples to sufficiency. The frozen manuscript identifies the original authors and records that their paper already answers the question.",
+  "source_digest": "be85f9a687f82dc4cf0c9c144ae976b8a1b8872ba405f32c19c77dbb1d012297",
+  "target_id": "proposition"
+}
