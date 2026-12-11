@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-011627-97B7-AliabadiZerbibMatroidMatchingProperty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an abelian group $G$, is having the matroid matching property equivalent to being torsion-free or cyclic of prime order?",
+          "title": "The matroid matching property of abelian groups (Aliabadi–Zerbib, Question 1.6)",
+          "value": "The question tests whether the characterization for matching finite subsets of an abelian group extends to bases of finite loopless matroids over that group. The counterexamples show that requiring the target to be a matroid basis changes the answer."
+        },
+        "zh": {
+          "statement": "对阿贝尔群 $G$，具有拟阵匹配性质是否等价于 $G$ 无挠或为素数阶循环群？",
+          "title": "阿贝尔群的拟阵匹配性质（Aliabadi–Zerbib 问题 1.6）",
+          "value": "本题考察阿贝尔群中有限子集匹配的群论刻画能否推广到该群上的有限无自环拟阵的基。反例表明，要求匹配所得元素构成目标拟阵的基会改变结论。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohsen Aliabadi",
+          "Shira Zerbib"
+        ],
+        "locator": "Section 1.2, Question 1.6, page 3 of arXiv version 3. The conventions and Definition 1.3 appear on pages 2 and 3.",
+        "path": "README.md",
+        "prior_credit": "Aliabadi and Zerbib posed Question 1.6 and answered it in the same paper. Proposition 1.7, part two, establishes necessity. Section 4 supplies counterexamples to sufficiency over the integers.",
+        "revision": "eb8335e0cd4e3736238a67267a81dc8212dcb8d8",
+        "sha256": "2ca1cdf97dc9c8d1782cd390e8c4e4ae5f2c77ea1d352d7d8ad6c1ca8087dd07"
+      },
+      "state": "preparing",
+      "target_digest": "79947bebc7371baa593803f0d37395937b4544e129ec904e0e234eed9aad03ac"
+    }
+  }
 }
