@@ -17,6 +17,22 @@ $$
 a_i+b_i\notin E(M)\qquad (1\le i\le n).
 $$
 
+## Source attribution
+
+Authors: Mohsen Aliabadi, Shira Zerbib
+
+Location: Section 1.2, Question 1.6, page 3 of arXiv version 3. The conventions and Definition 1.3 appear on pages 2 and 3.
+
+Registration kind: `written-result`
+
+Mohsen Aliabadi and Shira Zerbib pose Question 1.6 on page 3 of arXiv version 3. Their Proposition 1.7, part two, stated on page 3 and proved on page 14, establishes necessity. Their Examples 4.1 and 4.2 on pages 12 and 13 refute sufficiency in the same version.
+
+Previous manuscript commit: `eb8335e0cd4e3736238a67267a81dc8212dcb8d8`
+
+## 中文题面
+
+对阿贝尔群 $G$，具有拟阵匹配性质是否等价于 $G$ 无挠或为素数阶循环群？
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
