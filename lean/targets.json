@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "For an abelian group $G$, is having the matroid matching property equivalent to being torsion-free or cyclic of prime order?",
@@ -31,9 +31,9 @@
         ],
         "locator": "Section 1.2, Question 1.6, page 3 of arXiv version 3. The conventions and Definition 1.3 appear on pages 2 and 3.",
         "path": "README.md",
-        "prior_credit": "Aliabadi and Zerbib posed Question 1.6 and answered it in the same paper. Proposition 1.7, part two, establishes necessity. Section 4 supplies counterexamples to sufficiency over the integers.",
-        "revision": "eb8335e0cd4e3736238a67267a81dc8212dcb8d8",
-        "sha256": "2ca1cdf97dc9c8d1782cd390e8c4e4ae5f2c77ea1d352d7d8ad6c1ca8087dd07"
+        "prior_credit": "Mohsen Aliabadi and Shira Zerbib pose Question 1.6 on page 3 of arXiv version 3. Their Proposition 1.7, part two, stated on page 3 and proved on page 14, establishes necessity. Their Examples 4.1 and 4.2 on pages 12 and 13 refute sufficiency in the same version.",
+        "revision": "99dcb21973adf59dc5ad757290ad5c7f0aa2eeae",
+        "sha256": "be85f9a687f82dc4cf0c9c144ae976b8a1b8872ba405f32c19c77dbb1d012297"
       },
       "state": "preparing",
       "target_digest": "79947bebc7371baa593803f0d37395937b4544e129ec904e0e234eed9aad03ac"
